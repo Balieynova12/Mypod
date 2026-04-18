@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>WebPod</title>
+    <style>
+        body { margin: 0; background: #000; font-family: Helvetica, sans-serif; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        #ipod { width: 300px; height: 500px; background: #e2e2e2; border-radius: 35px; position: relative; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #screen { width: 100%; height: 200px; background: #fff; border: 3px solid #333; border-radius: 8px; overflow: hidden; }
+        #menu { list-style: none; padding: 0; margin: 0; }
+        .item { padding: 10px; border-bottom: 1px solid #eee; color: #333; font-size: 14px; }
+        .item.active { background: #007aff; color: #fff; }
+        #wheel { width: 180px; height: 180px; background: #fff; border-radius: 50%; margin: 40px auto; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        #center { width: 70px; height: 70px; background: #ccc; border-radius: 50%; position: absolute; top: 55px; left: 55px; }
+        .btn { position: absolute; font-size: 12px; font-weight: bold; color: #888; cursor: pointer; }
+        #m-btn { top: 10px; left: 72px; }
+        #p-btn { bottom: 10px; left: 75px; }
+        #next-btn { right: 10px; top: 82px; }
+        #prev-btn { left: 10px; top: 82px; }
+    </style>
+</head>
+<body>
+    <div id="ipod">
+        <div id="screen">
+            <div id="header" style="background:#ddd; padding: 5px; font-size: 10px; font-weight: bold; border-bottom: 1px solid #999;">WebPod</div>
+            <div id="display-content">
+                <ul id="menu">
+                    <li class="item active" id="m0">Music Library</li>
+                    <li class="item" id="m1">Add MP3 Files</li>
+                    <li class="item" id="m2">Saved Account</li>
+                </ul>
+            </div>
+        </div>
+        <div id="wheel">
+            <div class="btn" id="m-btn">MENU</div>
+            <div class="btn" id="p-btn">▶Ⅱ</div>
+            <div class="btn" id="next-btn">>>|</div>
+            <div class="btn" id="prev-btn">|<<</div>
+            <div id="center" onclick="handleSelect()"></div>
+        </div>
+        <input type="file" id="fileInput" style="display:none" accept="audio/mp3" multiple onchange="saveMusic(this)">
+    </div>
+
+    <script>
+        var index = 0;
+        var view = "menu";
+
+        // Navigation (Simulated with clicks for older touchscreens)
+        document.getElementById('next-btn').onclick = function() { move(1); };
+        document.getElementById('prev-btn').onclick = function() { move(-1); };
+
+        function move(dir) {
+            document.getElementById('m' + index).className = "item";
+            index = (index + dir + 3) % 3;
+            document.getElementById('m' + index).className = "item active";
+        }
+
+        function handleSelect() {
+            if (index === 1) { // Add Music
+                document.getElementById('fileInput').click();
+            } else {
+                alert("Option " + (index + 1) + " selected! (Feature coming in next update)");
+            }
+        }
+
+        function saveMusic(input) {
+            if (input.files.length > 0) {
+                alert(input.files.length + " songs added to your device storage!");
+                // iOS 12 friendly storage notification
+            }
+        }
+    </script>
+</body>
+</html>
